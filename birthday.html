@@ -1,0 +1,588 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Feliz Cumpleaños Esther Mazarriegos!</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: radial-gradient(
+    ellipse at bottom,
+    #35164f 0%,
+    #180d32 50%,
+    #080516 100%
+);
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    position: relative;
+}
+
+canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.card {
+    position: relative;
+    z-index: 2;
+    background: rgba(190, 105, 220, 0.13);
+backdrop-filter: blur(15px);
+-webkit-backdrop-filter: blur(15px);
+
+border: 1px solid rgba(255, 170, 225, 0.4);
+
+box-shadow:
+    0 15px 40px rgba(0,0,0,0.5),
+    0 0 35px rgba(218, 100, 255, 0.25),
+    0 0 60px rgba(255, 105, 180, 0.12);
+    border-radius: 25px;
+    padding: 40px 30px;
+    max-width: 520px;
+    width: 90%;
+    text-align: center;
+    animation: floatCard 4s ease-in-out infinite;
+}
+
+@keyframes floatCard {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #f5a9dc;
+    text-shadow: 0 0 12px #e879d4;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.8rem;
+    font-weight: 400;
+
+    background: linear-gradient(
+    45deg,
+    #ffffff,
+    #ffc5e8,
+    #d78aff,
+    #ff8fcf,
+    #ffffff
+);
+
+background-size: 300% auto;
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+
+filter: drop-shadow(0 0 12px rgba(235, 130, 255, 0.6));
+
+    animation: shine 5s linear infinite;
+    line-height: 1.2;
+    margin-bottom: 8px;
+
+}
+
+@keyframes shine {
+    to { background-position: 300% center; }
+}
+
+h2 {
+    font-size: 1.6rem;
+    font-weight: 600;
+   color: #f8c9f0;
+    text-shadow: 0 0 15px rgba(235, 130, 255, 0.5);
+    margin-bottom: 22px;
+}
+
+.divider {
+    height: 2px;
+    width: 90px;
+
+   background: linear-gradient(
+        90deg,
+        transparent,
+        #d77aff,
+        #ffffff,
+        #ff8acb,
+        transparent
+    );
+
+    box-shadow: 0 0 12px #d77aff;
+    margin: 0 auto 22px;
+}
+
+.message {
+    font-size: 1.02rem;
+    line-height: 1.8;
+    color: #f6e7fa;
+    font-weight: 300;
+    margin-bottom: 28px;
+}
+
+.message strong {
+    color: #ff9ed6;
+    text-shadow: 0 0 8px rgba(255, 120, 200, 0.45);
+    font-weight: 600;
+}
+
+.btn-celebrate {
+		display: none;
+    background: linear-gradient(
+        45deg,
+        #1679c9,
+        #62caff,
+        #a6e6ff
+    );
+
+    border: 1px solid rgba(255,255,255,0.5);
+    padding: 13px 28px;
+    border-radius: 50px;
+    color: #03152b;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+
+    transition: 0.3s;
+
+    box-shadow:
+        0 4px 18px rgba(65,175,255,0.4),
+        0 0 15px rgba(100,200,255,0.2);
+}
+
+.btn-celebrate:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 30px rgba(100,200,255,0.8);
+}
+
+.btn-celebrate:active {
+    transform: scale(0.97);
+}
+
+@media (max-width: 480px) {
+    h1 { font-size: 3rem; }
+    h2 { font-size: 1.3rem; }
+    .card { padding: 30px 20px; }
+    .message { font-size: 0.93rem; }
+}
+
+
+/* LUNA GIGANTE */
+.moon {
+    position: fixed;
+    top: -85px;
+    right: -75px;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    z-index: -1;
+
+    background: radial-gradient(
+        circle at 35% 35%,
+        #ffffff 0%,
+        #e5f6ff 30%,
+        #a9ddff 65%,
+        #5ba9e8 100%
+    );
+
+    box-shadow:
+        0 0 35px rgba(180, 225, 255, 0.8),
+        0 0 85px rgba(100, 190, 255, 0.55),
+        0 0 150px rgba(70, 160, 255, 0.3);
+
+    animation: moonGlow 5s ease-in-out infinite;
+}
+
+/* HALO LUNAR */
+.moon-glow {
+    position: absolute;
+    inset: -45px;
+    border-radius: 50%;
+    background: rgba(120, 195, 255, 0.12);
+    filter: blur(35px);
+}
+
+/* CRÁTERES Y TEXTURA */
+.moon-surface {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    opacity: 0.25;
+
+    background:
+        radial-gradient(circle at 30% 35%, #8bb9dc 0 7%, transparent 8%),
+        radial-gradient(circle at 65% 25%, #8bb9dc 0 5%, transparent 6%),
+        radial-gradient(circle at 55% 65%, #8bb9dc 0 9%, transparent 10%),
+        radial-gradient(circle at 25% 70%, #8bb9dc 0 4%, transparent 5%);
+}
+
+@keyframes moonGlow {
+    0%, 100% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+
+    50% {
+        transform: scale(1.04);
+        filter: brightness(1.15);
+    }
+}
+
+@media (max-width: 480px) {
+    .moon {
+        width: 190px;
+        height: 190px;
+        top: -55px;
+        right: -65px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="skyCanvas"></canvas>
+
+<div class="card">
+
+    <div class="subtitle">
+        ✨ Hoy celebramos tu vida ✨
+    </div>
+
+    <h1>¡Feliz Cumpleaños!</h1>
+
+    <h2>Miriam</h2>
+
+    <div class="divider"></div>
+
+    <p class="message">
+        En este día tan especial para ti, quiero recordarte la
+        <strong>persona tan increíble</strong> que eres.
+        Tu luz, tu esencia y tu fuerza inspiran a quienes
+        te rodean.<br><br>
+
+        Nunca dejes de creer en ti:
+        <strong>sigue adelante esforzándote cada día
+        por cumplir todas tus metas y sueños</strong>.
+        El mundo tiene cosas maravillosas preparadas
+        para ti. ¡Que este nuevo año de vida esté lleno
+        de éxitos, salud y felicidad!
+    </p>
+
+    <button class="btn-celebrate" onclick="launchExtraFireworks()">
+        🎆 Lanzar más fuegos artificiales
+    </button>
+
+</div>
+
+<script>
+const canvas = document.getElementById('skyCanvas');
+const ctx = canvas.getContext('2d');
+
+let width, height;
+
+function resizeCanvas() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+    initStars();
+}
+
+window.addEventListener('resize', resizeCanvas);
+
+// ESTRELLAS
+let stars = [];
+
+function initStars() {
+    stars = [];
+
+    const numStars = Math.floor(
+        (width * height) / 1800
+    );
+
+    for (let i = 0; i < numStars; i++) {
+        stars.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            radius: Math.random() * 1.8 + 0.3,
+            alpha: Math.random(),
+            speed: Math.random() * 0.018 + 0.004
+        });
+    }
+}
+
+function drawStars() {
+    stars.forEach(star => {
+        star.alpha += star.speed;
+
+        if (star.alpha > 1 || star.alpha < 0.15) {
+            star.speed = -star.speed;
+        }
+
+        ctx.beginPath();
+        ctx.arc(
+            star.x,
+            star.y,
+            star.radius,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fillStyle =
+            `rgba(210,235,255,${star.alpha})`;
+
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = '#75caff';
+        ctx.fill();
+        ctx.shadowBlur = 0;
+    });
+}
+
+// FUEGOS ARTIFICIALES AZULES
+const colors = [
+    '#ff1744', // Rojo intenso
+    '#ff4081', // Rosa
+    '#e040fb', // Violeta
+    '#7c4dff', // Morado
+    '#2979ff', // Azul eléctrico
+    '#00e5ff', // Turquesa
+    '#00e676', // Verde brillante
+    '#c6ff00', // Verde limón
+    '#ffea00', // Amarillo
+    '#ff9100', // Naranja
+    '#ffd700', // Dorado
+    '#ffffff', // Blanco brillante
+    '#ff80ab'  // Rosa claro
+];
+
+let fireworks = [];
+let particles = [];
+
+class Firework {
+    constructor(startX, startY, targetX, targetY) {
+        this.x = startX;
+        this.y = startY;
+        this.targetX = targetX;
+        this.targetY = targetY;
+
+        this.color =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        const angle = Math.atan2(
+            targetY - startY,
+            targetX - startX
+        );
+
+        const speed = Math.random() * 3 + 6;
+
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed;
+
+        this.trail = [];
+    }
+
+    update() {
+        this.trail.push({
+            x: this.x,
+            y: this.y
+        });
+
+        if (this.trail.length > 7) {
+            this.trail.shift();
+        }
+
+        this.x += this.vx;
+        this.y += this.vy;
+
+        const dist = Math.hypot(
+            this.targetX - this.x,
+            this.targetY - this.y
+        );
+
+        if (dist < 12 || this.y <= this.targetY) {
+            this.explode();
+            return false;
+        }
+
+        return true;
+    }
+
+    draw() {
+        ctx.beginPath();
+
+        if (this.trail.length > 0) {
+            ctx.moveTo(
+                this.trail[0].x,
+                this.trail[0].y
+            );
+
+            ctx.lineTo(this.x, this.y);
+        }
+
+        ctx.strokeStyle = this.color;
+        ctx.lineWidth = 2.5;
+        ctx.shadowBlur = 15;
+        ctx.shadowColor = this.color;
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+    }
+
+    explode() {
+    const particleCount = 100;
+
+    for (let i = 0; i < particleCount; i++) {
+        // Cada partícula tendrá su propio color
+        const randomColor =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        particles.push(
+            new Particle(this.x, this.y, randomColor)
+        );
+    }
+}
+}
+
+class Particle {
+    constructor(x, y, color) {
+        this.x = x;
+        this.y = y;
+        this.color = color;
+
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 5 + 1;
+
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed;
+
+        this.friction = 0.96;
+        this.gravity = 0.055;
+        this.alpha = 1;
+        this.decay = Math.random() * 0.015 + 0.009;
+    }
+
+    update() {
+        this.vx *= this.friction;
+        this.vy *= this.friction;
+
+        this.vy += this.gravity;
+
+        this.x += this.vx;
+        this.y += this.vy;
+
+        this.alpha -= this.decay;
+
+        return this.alpha > 0;
+    }
+
+    draw() {
+        ctx.save();
+
+        ctx.globalAlpha = this.alpha;
+
+        ctx.beginPath();
+        ctx.arc(
+            this.x,
+            this.y,
+            2.2,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fillStyle = this.color;
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = this.color;
+
+        ctx.fill();
+
+        ctx.restore();
+    }
+}
+
+// LANZAMIENTO ALEATORIO
+function spawnRandomFirework() {
+    const startX = Math.random() * width;
+
+    const targetX =
+        Math.random() * (width * 0.8) +
+        (width * 0.1);
+
+    const targetY =
+        Math.random() * (height * 0.45) +
+        (height * 0.1);
+
+    fireworks.push(
+        new Firework(
+            startX,
+            height,
+            targetX,
+            targetY
+        )
+    );
+}
+
+// BOTÓN DE CELEBRACIÓN
+function launchExtraFireworks() {
+    for (let i = 0; i < 8; i++) {
+        setTimeout(
+            spawnRandomFirework,
+            i * 250
+        );
+    }
+}
+
+// ANIMACIÓN PRINCIPAL
+function animate() {
+    ctx.clearRect(0, 0, width, height);
+
+    drawStars();
+
+    fireworks = fireworks.filter(firework => {
+        firework.draw();
+        return firework.update();
+    });
+
+    particles = particles.filter(particle => {
+        particle.draw();
+        return particle.update();
+    });
+
+    requestAnimationFrame(animate);
+}
+
+// INICIO
+resizeCanvas();
+animate();
+
+// FUEGOS ARTIFICIALES AUTOMÁTICOS
+setInterval(() => {
+    if (Math.random() > 0.25) {
+        spawnRandomFirework();
+    }
+}, 1400);
+
+</script>
+<div class="moon">
+    <div class="moon-glow"></div>
+    <div class="moon-surface"></div>
+</div>
+</body>
+</html>
