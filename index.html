@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
 <title>For Miriam ✨</title>
-<link rel="icon" href="./favicon.png" type="image/png">
+<link rel="icon" href="https://migueajm.github.io/web/assets/icons/favicon.svg" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -524,7 +524,7 @@ section{
 .birthday-experience.show{display:grid;animation:birthdayReveal 1.4s ease both}
 .birthday-sky{position:fixed;inset:0;z-index:3;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
 .birthday-glow{position:absolute;width:min(70vw,800px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.2),transparent 68%);filter:blur(20px);animation:moonPulse 6s ease-in-out infinite alternate}
-.birthday-content{position:relative;z-index:2;text-align:center;width:min(1000px,94vw);padding:clamp(28px,6vw,64px);border:1px solid rgba(255,255,255,.14);border-radius:40px;background:rgba(3,5,18,.72);backdrop-filter:blur(12px);box-shadow:0 0 100px rgba(99,230,255,.12)}
+.birthday-content{position:relative;text-align:center;width:min(1000px,94vw);padding:clamp(28px,6vw,64px);border:1px solid rgba(255,255,255,.14);border-radius:40px;background:rgba(3,5,18,.72);backdrop-filter:blur(12px);box-shadow:0 0 100px rgba(99,230,255,.12); margin: auto}
 .birthday-eyebrow{letter-spacing:.28em;text-transform:uppercase;color:#a5f3fc;font-size:.72rem;margin-bottom:20px}
 .birthday-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(2.8rem,9vw,6.7rem);line-height:.95;letter-spacing:-.05em;background:linear-gradient(120deg,#fff,#a5f3fc,#c4b5fd,#f9a8d4);background-size:250% 250%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:birthdayGradient 5s ease infinite}
 .birthday-copy{max-width:700px;margin:28px auto 0;font-size:clamp(1rem,2.5vw,1.25rem);line-height:1.9;color:rgba(255,255,255,.85)}
@@ -598,6 +598,75 @@ footer{
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
+/* LUNA GIGANTE */
+.moon {
+    position: fixed;
+    top: -85px;
+    right: -75px;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    z-index: -1;
+
+    background: radial-gradient(
+        circle at 35% 35%,
+        #ffffff 0%,
+        #e5f6ff 30%,
+        #a9ddff 65%,
+        #5ba9e8 100%
+    );
+
+    box-shadow:
+        0 0 35px rgba(180, 225, 255, 0.8),
+        0 0 85px rgba(100, 190, 255, 0.55),
+        0 0 150px rgba(70, 160, 255, 0.3);
+
+    animation: moonGlow 5s ease-in-out infinite;
+}
+
+/* HALO LUNAR */
+.moon-glow {
+    position: absolute;
+    inset: -45px;
+    border-radius: 50%;
+    background: rgba(120, 195, 255, 0.12);
+    filter: blur(35px);
+}
+
+/* CRÁTERES Y TEXTURA */
+.moon-surface {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    opacity: 0.25;
+
+    background:
+        radial-gradient(circle at 30% 35%, #8bb9dc 0 7%, transparent 8%),
+        radial-gradient(circle at 65% 25%, #8bb9dc 0 5%, transparent 6%),
+        radial-gradient(circle at 55% 65%, #8bb9dc 0 9%, transparent 10%),
+        radial-gradient(circle at 25% 70%, #8bb9dc 0 4%, transparent 5%);
+}
+
+@keyframes moonGlow {
+    0%, 100% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+
+    50% {
+        transform: scale(1.04);
+        filter: brightness(1.15);
+    }
+}
+
+@media (max-width: 480px) {
+    .moon {
+        width: 190px;
+        height: 190px;
+        top: -55px;
+        right: -65px;
+    }
+}
 </style>
 </head>
 
@@ -607,13 +676,9 @@ footer{
      INTRO
 ====================================================== -->
 
-<div class="intro" id="intro">
+<div class="intro" id="intro" style="text-align: center">
   <div class="intro-text">
-    Preparando algo especial para Miriam...
-  </div>
-
-  <div class="intro-stars">
-    ✦ ✦ ✦
+    Preparando algo especial para Miriam 🫶🏼
   </div>
 </div>
 
@@ -667,8 +732,9 @@ footer{
       <span data-i18n="title_1"></span>
       <span class="gradient" data-i18n="title_2"></span>
     </h1>
-
     <p class="subtitle" data-i18n="subtitle"></p>
+    <br>
+    <span id="special-day"></span>
 
     <div class="scroll" data-i18n="scroll"></div>
 
@@ -779,7 +845,7 @@ footer{
     <h2 class="birthday-title" id="birthdayTitle" data-i18n="birthday_title"></h2>
     <p class="birthday-copy" data-i18n="birthday_copy"></p>
     <button class="birthday-enter" id="birthdayEnter" data-i18n="birthday_enter"></button>
-    <section class="birthday-memories" aria-labelledby="memoriesTitle">
+    <section class="birthday-memories" aria-labelledby="memoriesTitle" hidden>
       <h3 class="memories-title" id="memoriesTitle"></h3>
       <p class="memories-subtitle" id="memoriesSubtitle"></p>
       <div class="memory-carousel" id="memoryCarousel" aria-roledescription="carrusel">
@@ -798,9 +864,17 @@ footer{
       </div>
     </section>
   </div>
+  <div class="moon">
+    <div class="moon-glow"></div>
+    <div class="moon-surface"></div>
+  </div>
 </div>
 
-<script src="./phrases.js?v=4"></script>
-<script src="./app.js?v=4"></script>
+<script src="./phrases.js?v=5"></script>
+<script src="./app.js?v=5"></script>
+<div class="moon">
+    <div class="moon-glow"></div>
+    <div class="moon-surface"></div>
+  </div>
 </body>
 </html>

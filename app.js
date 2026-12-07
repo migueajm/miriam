@@ -240,7 +240,20 @@ const translations = {
       "Tu sonrisa es una de esas cosas que quisiera guardar para volver a ella en cualquier día gris.",
       "Admiro tu fuerza, pero también quiero que sepas que no siempre tienes que ser fuerte.",
       "Ojalá hoy puedas mirarte con una parte del cariño y la admiración con que yo te miro.",
-      "De todas las estrellas de este universo, siempre sabría reconocer tu luz."
+      "De todas las estrellas de este universo, siempre sabría reconocer tu luz.",
+      "Recuerda: \"Si lo crees, lo creas\", tu imaginación no tiene limites, si te lo propones cumpliras siempre tus objetivos",
+      "Empieza donde estás y avanza con lo que tienes. El secreto de ir avanzando es empezar",
+      "Recuerda: Siempre parece imposible hasta que se hace",
+      "No lo olvides: Lo más difícil es la decisión de actuar, el resto es mera tenacidad",
+      "No lo olvides: A veces se gana, a veces se aprende",
+      "Por si nadie te lo ha comentado: Nunca es demasiado tarde para ser lo que podrías haber sido",
+      "No tienes que ser buena para empezar, pero tienes que empezar para ser buena",
+      "Nunca olvides esto \"El poder esta en ti, úsalo siempre\"",
+      "No te rindas hoy por un problema que en unos meses vas a contar como una historia superada",
+      "Y recuerda, el rival más dificil esta en tu cabeza",
+      "No juzgues cada día por la cosecha que recoges, sino por las semillas que plantas",
+      "Y recuerda Miriam, tu belleza va mucho más allá de lo que se ve a simple vista, pero es imposible no admirar lo radiante que te ves siempre.",
+      "No hay nada más cautivador que tu mirada y la forma en que tu sonrisa ilumina todo a tu alrededor, Miriam"
     ],
 
     quotes:[
@@ -252,8 +265,8 @@ const translations = {
     ],
 
     birthday:"Feliz cumpleaños Miriam ✨🌙",
-    birthday_eyebrow:"31 de agosto · El universo está de fiesta",
-    birthday_title:"Feliz vida, Miriam",
+    birthday_eyebrow:"¡Hoy es tu día especial! · El universo está de fiesta",
+    birthday_title:"¡Feliz cumpleaños!, Miriam",
     birthday_copy:"Hoy no celebramos solamente un año más. Celebramos tu forma de existir, la calma que regalas, la fuerza con la que avanzas y todas las vidas que haces más bonitas sin darte cuenta. Que este nuevo viaje alrededor del sol te devuelva, multiplicado, todo el amor y la luz que dejas en el mundo.",
     birthday_enter:"Haz que el cielo celebre ✨"
   },
@@ -350,8 +363,8 @@ const translations = {
     ],
 
     birthday:"Happy Birthday Miriam ✨🌙",
-    birthday_eyebrow:"August 31 · The universe is celebrating",
-    birthday_title:"Happy life, Miriam",
+    birthday_eyebrow:"Today is your special day! · The universe is celebrating",
+    birthday_title:"Happy birthday!, Miriam",
     birthday_copy:"Today we celebrate more than another year. We celebrate the way you exist, the peace you give, the strength with which you move forward, and every life you make brighter without realizing it. May this new journey around the sun return all the love and light you give to the world, multiplied.",
     birthday_enter:"Make the sky celebrate ✨"
   }
@@ -701,3 +714,40 @@ if(
 ){
   setTimeout(openBirthdayExperience,2800);
 }
+
+document.body.addEventListener('click', () => {
+  if(playing) return;
+  selectRandomTrack();
+  bgMusic.play().catch(()=>{});
+});
+
+const specialDayElement = document.querySelector('#special-day');
+function updateBirthdayCountdown() {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const currentYear = today.getFullYear();
+    let nextBirthday = new Date(currentYear, birthdayMonth - 1, birthdayDay);
+    if (nextBirthday < today) {
+        nextBirthday.setFullYear(currentYear + 1);
+    }
+
+    const timeDiff = nextBirthday - today;
+    const daysRemaining = Math.round(timeDiff / (1000 * 60 * 60 * 24));
+    const messages = {
+        5: "Faltan 5 días... Algo muy especial se está preparando para ti. 🤫",
+        4: "Solo 4 días más. ¿Ya tienes idea de lo que se acerca? 👀",
+        3: "¡3 días! La cuenta regresiva avanza y la emoción apenas comienza. ✨",
+        2: "Faltan 2 días... Prepárate, porque tu día especial está a la vuelta de la esquina. 🎁",
+        1: "¡Mañana es el gran día! Descansa hoy, que mañana celebramos en grande. 🥳",
+        0: "¡Hoy es tu día especial! ¡Feliz cumpleaños! 🎂🎉"
+    };
+    if (daysRemaining >= 0 && daysRemaining <= 5) {
+        specialDayElement.textContent = messages[daysRemaining];
+        return;
+    }
+    const randomIndex = Math.floor(Math.random() * specialMessages.length);
+    specialDayElement.textContent = specialMessages[randomIndex]; 
+}
+
+updateBirthdayCountdown();

@@ -1,4 +1,4 @@
-/* 1,095 mensajes para Miriam: tres años de cariño, alegría, motivación y buenos deseos. */
+/* 1,109 mensajes para Miriam: tres años de cariño, alegría, motivación y buenos deseos. */
 const specialMessages = [
   "Miriam, deseo que hoy la vida te sorprenda con algo tan bonito como tu sonrisa. ✨",
   "Que nunca te falten motivos para sonreír, personas que te cuiden y sueños que te emocionen. 💛",
@@ -29,7 +29,21 @@ const specialMessages = [
   "Hoy date permiso de descansar, reír, disfrutar y hacer algo solamente porque te hace feliz. 🌷",
   "No olvides que también eres inspiración: quizá no lo notes, pero tu forma de avanzar anima a otros. 🌟",
   "Que hoy todo lo bueno encuentre tu dirección y llegue justo cuando más lo necesites. 💌",
-  "Miriam, incluso en tus días comunes hay algo extraordinario: sigues siendo tú. ☀️"
+  "Miriam, incluso en tus días comunes hay algo extraordinario: sigues siendo tú. ☀️",
+  "Recuerda: \"Si lo crees, lo creas\", tu imaginación no tiene limites, si te lo propones cumpliras siempre tus objetivos😉",
+  "Empieza donde estás y avanza con lo que tienes. El secreto de ir avanzando es empezar😎",
+  "Recuerda: Siempre parece imposible hasta que se hace ✨",
+  "No lo olvides: Lo más difícil es la decisión de actuar, el resto es mera tenacidad ✨",
+  "No lo olvides: A veces se gana, a veces se aprende 😁",
+  "Por si nadie te lo ha comentado: Nunca es demasiado tarde para ser lo que podrías haber sido 😁",
+  "No tienes que ser buena para empezar, pero tienes que empezar para ser buena",
+  "Nunca olvides esto \"El poder esta en ti, úsalo siempre\" 😉",
+  "No te rindas hoy por un problema que en unos meses vas a contar como una historia superada",
+  "Y recuerda, el rival más dificil esta en tu cabeza 😉",
+  "No juzgues cada día por la cosecha que recoges, sino por las semillas que plantas 😉",
+  "Y recuerda Miriam, tu belleza va mucho más allá de lo que se ve a simple vista, pero es imposible no admirar lo radiante que te ves siempre. 🫶🏼",
+  "No hay nada más cautivador que tu mirada y la forma en que tu sonrisa ilumina todo a tu alrededor, Miriam 🫶🏼",
+  "Querida Miriam, por si nadie te lo ha comentado, te vez hermosa 😍, nunca dejes de sonreir 🫶🏼"
 ];
 
 const openings = [
@@ -151,8 +165,7 @@ const motivationalCardMessages = Array.from({length: reminderOpenings.length}, (
   ])
 ).flat();
 let combination = 0;
-
-while (appPhrases.length < 1095) {
+while (appPhrases.length < 1109) {
   const opening = openings[combination % openings.length];
   const affirmation = affirmations[Math.floor(combination / openings.length) % affirmations.length];
   const closing = closings[Math.floor(combination / (openings.length * affirmations.length)) % closings.length];
